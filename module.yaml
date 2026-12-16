@@ -2,15 +2,15 @@
 
 os:
 -   linux
-
 on_events:
     theme_apply:
     -   action: file
         target: '{{CONFIG_DIR}}/waybar/style.css'
         template: '{{variant | default("solid")}}.css.j2'
+    -   action: if_running
+        program_name: waybar
+    # Waybar reloads its config and style on SIGUSR2.
+    # The names are exact so the signal skips other processes, such as waybar-mpris
+    # (SIGUSR1/2 end a process that does not handle them). .NAME-wrap.* is the Nix wrapper.
     -   action: shell
-        command: killall waybar
-        # command: killall .waybar-wrapped # for nixos
-    -   action: shell
-        command: waybar
-        detached: true
+        command: pkill -USR2 -x 'waybar|\.waybar-wrap.*'
