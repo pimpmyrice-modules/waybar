@@ -1,3 +1,4 @@
+{% set colorful = colorful | default("no") %}
 * {
     margin: 0;
     font-family: '{{font.normal.family}}';
@@ -9,15 +10,18 @@ window#waybar {
     background-color: transparent;
 }
 window#waybar > box {
-    background-color: {{bar.bg}};
-    color: {{bar.fg}};
-   border-bottom: {{borders_plus.outer.width}}px solid {{borders_plus.outer.color}};
+    background-color: {{bar.bg.rgba}};
+    color: {{bar.fg.rgba}};
+    {% set outer = (borders_plus | default({})).outer | default(none) %}
+    {% if outer %}
+    border-bottom: {{outer.width}}px solid {{outer.color.rgba}};
+    {% endif %}
     {% if shadow.enabled %}
     box-shadow: 0px {{shadow.offset}}px {{shadow.blur}}px {{shadow.spread}}px rgba({{shadow.color}}, {{shadow.opacity}});
     {% else %}
     box-shadow: 0 0;
     {% endif %}
-    margin: 0 0 {{gaps.outer}} 0;
+    margin: 0 0 {{gaps.outer}}px 0;
 }
 
 label:disabled,
@@ -36,33 +40,26 @@ button:disabled {
 #workspaces button {
     background-color: transparent;
     border: 0px;
-    border-radius: {{border.radius}};
-    color: {{bar.fg}};
-}
-
-#workspaces button {
-    background-color: transparent;
-    border-radius: {{border.radius}};
-    color: {{bar.fg}};
+    border-radius: {{border.radius}}px;
+    color: {{bar.fg.rgba}};
 }
 
 #workspaces button:hover {
-    background: {{accent.bg}};
-    color: {{accent.fg}};
+    background: {{accent.bg.rgba}};
+    color: {{accent.fg.rgba}};
 }
 
-/* #workspaces button.focused {  */
-/* changed for hyprland */
-#workspaces button.active {
-    background-color: {{border.active}};
-    color: {{normal.bg}};
+#workspaces button.active,
+#workspaces button.focused {
+    background-color: {{border.active.rgba}};
+    color: {{normal.bg.rgba}};
     font-weight: bold;
 
 }
 
 #workspaces button.urgent {
-    background-color: {{destructive.bg}};
-    color: {{destructive.fg}};
+    background-color: {{destructive.bg.rgba}};
+    color: {{destructive.fg.rgba}};
 }
 
 #clock,
@@ -82,7 +79,7 @@ button:disabled {
 #mpris,
 #custom-radeontop,
 #workspaces button {
-    border-radius: {{border.radius}};
+    border-radius: {{border.radius}}px;
     padding: 4px 10px 4px 10px;
     {% if border.radius > 0 %}
     margin: 6px 10px 6px 0px;
@@ -90,9 +87,9 @@ button:disabled {
     margin: {{padding.y // 5}}px 10px {{padding.y // 5}}px 0px;
     {% endif %}
     box-shadow: 0 0;
-    border: {{border.width}}px solid {{border.inactive}};
-    background-color: {{normal.bg}};
-    color: {{bar.fg}};
+    border: {{border.width}}px solid {{border.inactive.rgba}};
+    background-color: {{normal.bg.rgba}};
+    color: {{bar.fg.rgba}};
  }
 
 #mpris {
@@ -110,86 +107,86 @@ button:disabled {
 {% if colorful == "background" %}
 
 #pulseaudio {
-    background-color: {{term.color1}};
-    color: {{term.color0}};
+    background-color: {{term.color1.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #network {
-    background-color: {{term.color2}};
-    color: {{term.color0}};
+    background-color: {{term.color2.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #cpu {
-    background-color: {{term.color3}};
-    color: {{term.color0}};
+    background-color: {{term.color3.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #temperature {
-    background-color: {{term.color4}};
-    color: {{term.color0}};
+    background-color: {{term.color4.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #memory {
-    background-color: {{term.color5}};
-    color: {{term.color0}};
+    background-color: {{term.color5.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #custom-radeontop {
-    background-color: {{term.color6}};
-    color: {{term.color0}};
+    background-color: {{term.color6.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #disk {
-    background-color: {{term.color7}};
-    color: {{term.color0}};
+    background-color: {{term.color7.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #battery {
-    background-color: {{term.color8}};
-    color: {{term.color0}};
+    background-color: {{term.color8.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 #tray {
-    background-color: {{term.color9}};
-    color: {{term.color0}};
+    background-color: {{term.color9.rgba}};
+    color: {{term.color0.rgba}};
 }
 
 {% elif colorful == "foreground" %}
 
 #pulseaudio {
-    color: {{term.color1}};
+    color: {{term.color1.rgba}};
 }
 
 #network {
-    color: {{term.color2}};
+    color: {{term.color2.rgba}};
 }
 
 #cpu {
-    color: {{term.color3}};
+    color: {{term.color3.rgba}};
 }
 
 #temperature {
-    color: {{term.color4}};
+    color: {{term.color4.rgba}};
 }
 
 #memory {
-    color: {{term.color5}};
+    color: {{term.color5.rgba}};
 }
 
 #custom-radeontop {
-    color: {{term.color7}};
+    color: {{term.color7.rgba}};
 }
 
 #disk {
-    color: {{term.color7}};
+    color: {{term.color7.rgba}};
 }
 
 #battery {
-    color: {{term.color8}};
+    color: {{term.color8.rgba}};
 }
 
 #tray {
-    color: {{term.color9}};
+    color: {{term.color9.rgba}};
 }
 
 {% endif %}
